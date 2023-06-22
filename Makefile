@@ -23,7 +23,7 @@ tetris:= pal.nes
 .SECONDEXPANSION:
 .PRECIOUS:
 .SECONDARY:
-.PHONY: clean compare tools goofy tourney
+.PHONY: clean compare tools goofy tourney goofytourn
 
 
 CAFLAGS = -g
@@ -45,6 +45,10 @@ goofy: $(tetris)
 
 tourney: CAFLAGS += -D TOURNAMENT
 tourney: $(tetris)
+
+
+goofytourn: CAFLAGS += -D TOURNAMENT -D GOOFY
+goofytourn: $(tetris)
 
 # Build tools when building the rom.
 # This has to happen before the rules are processed, since that's when scan_includes is run.
