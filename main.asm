@@ -5186,6 +5186,24 @@ drawSeedOnBackground:
         jmp gameModeState_initGameBackground_finish
 
 
+generateNextPseudorandomNumberVanilla:
+        lda     tmp1,x
+        and     #$02
+        sta     tmp1
+        lda     tmp2,x
+        and     #$02
+        eor     tmp1
+        clc
+        beq     @updateNextByteInSeed
+        sec
+@updateNextByteInSeed:
+        ror     tmp1,x
+        inx
+        dey
+        bne     @updateNextByteInSeed
+        rts
+
+
 pickTetriminoSeed:
         ; seed code by kirjava
         lda seedVersion
@@ -5235,7 +5253,7 @@ pickTetriminoSeed:
 @invalidIndex:
         ldx #set_seed
         ldy #$02
-        jsr generateNextPseudorandomNumber
+        jsr generateNextPseudorandomNumberVanilla
         lda set_seed
         and #$07
         clc
@@ -5257,7 +5275,7 @@ pickTetriminoSeed:
 setSeedNextRNG:
         ldx #set_seed
         ldy #$02
-        jsr generateNextPseudorandomNumber
+        jsr generateNextPseudorandomNumberVanilla
         rts
 
 checkValidSeed:
