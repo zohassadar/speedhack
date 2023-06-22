@@ -54,6 +54,8 @@ $(tetris_obj): %.o: %.asm $$(dep)
 		$(LD65) $(LDFLAGS) -Ln $(basename $@).lbl --dbgfile $(basename $@).dbg -o $@ -C $< $(tetris_obj)
 
 
+%.bin: %.py
+		python3 $?
 
 %.chr: %.png
 		$(nesChrEncode) $< $@

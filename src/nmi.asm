@@ -33,7 +33,7 @@ nmi:    pha
 @restOfNmi:
         lda     #$00
         sta     oamStagingLength
-        jsr     render
+        jsr     renderSeedIfNecessary
         dec     sleepCounter
         lda     sleepCounter
         cmp     #$FF
