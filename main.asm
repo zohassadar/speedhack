@@ -2627,8 +2627,13 @@ playState_updateGameOverCurtain:
 
 @curtainFinished:
         lda     score+2
+.ifdef TOURNAMENT
+        cmp     #$00
+        bcs     @checkForStartButton
+.else
         cmp     #$03
         bcc     @checkForStartButton
+.endif
         lda     #$80
         jsr     sleep_for_a_vblanks
         jsr     endingAnimation_maybe
@@ -2933,7 +2938,11 @@ L9C64:  lda     score+1
         inc     score+2
 L9C75:  lda     score+2
         and     #$0F
+.ifdef TOURNAMENT
+        cmp     #$FF
+.else
         cmp     #$0A
+.endif
         bcc     L9C84
         lda     score+2
         clc
