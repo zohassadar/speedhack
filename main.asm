@@ -2677,7 +2677,12 @@ playState_checkForCompletedRows:
 @checkIfRowComplete:
         lda     (playfieldAddr),y
         cmp     #$EF
+.ifdef AEPPOZ
+        beq     @keepGoing
+@keepGoing:
+.else
         beq     @rowNotComplete
+.endif
         iny
         dex
         bne     @checkIfRowComplete
@@ -2938,11 +2943,7 @@ L9C64:  lda     score+1
         inc     score+2
 L9C75:  lda     score+2
         and     #$0F
-.ifdef TOURNAMENT
-        cmp     #$FF
-.else
         cmp     #$0A
-.endif
         bcc     L9C84
         lda     score+2
         clc
@@ -2950,7 +2951,11 @@ L9C75:  lda     score+2
         sta     score+2
 L9C84:  lda     score+2
         and     #$F0
+.ifdef TOURNAMENT
+        cmp     #$FF
+.else
         cmp     #$A0
+.endif
         bcc     L9C94
         lda     #$99
         sta     score
