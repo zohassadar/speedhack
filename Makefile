@@ -24,6 +24,7 @@ tetris:= pal.nes
 .PRECIOUS:
 .SECONDARY:
 .PHONY: clean compare tools goofy tourney goofytourn
+.PHONY: clean compare tools goofy
 
 
 CAFLAGS = -g
@@ -41,7 +42,6 @@ tools:
 
 goofy: CAFLAGS += -D GOOFY
 goofy: $(tetris)
-
 
 tourney: CAFLAGS += -D TOURNAMENT
 tourney: $(tetris)
