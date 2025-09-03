@@ -119,7 +119,10 @@ currentPpuCtrl:	.res 1	; $00FF
 stack:	.res $FF	; $0100
 .res 1
 oamStaging:	.res $100	; $0200
-.res 240
+trtLineCounter: .res $2
+trtScratch: .res $6
+trtRam: .res $8
+.res 224
 statsByType:	.res $0E	; $03F0
 .res 2
 playfield:	.res $C8	; $0400
