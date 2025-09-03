@@ -2,6 +2,11 @@
 *.o
 *.chr
 *.pyc
+*.lst
+*.dbg
+*.lbl
+*.txt
+scan_includes
 pal.lst
 pal.lbl
 pal.dbg

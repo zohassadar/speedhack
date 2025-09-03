@@ -1,23 +1,14 @@
-WINDOWS := $(shell which wine ; echo $$?)
-UNAME_S := $(shell uname -s)
+tetris_obj := tetris.o
 
-tetris_obj := main.o tetris-ram.o tetris.o
-cc65Path := tools/cc65
-
-# Hack for OSX
-ifeq ($(UNAME_S),Darwin)
-	SHA1SUM := shasum
-else
-	SHA1SUM := sha1sum
-endif
+SHA1SUM := sha1sum
 
 CA65 := ca65
 LD65 := ld65
 nesChrEncode := python3 tools/nes-util/nes_chr_encode.py
 
-pal.nes: tetris.o main.o tetris-ram.o
+tetris.nes: tetris.o
 
-tetris:= pal.nes
+tetris:= tetris.nes
 
 .SUFFIXES:
 .SECONDEXPANSION:
@@ -34,7 +25,7 @@ compare: $(tetris)
 	$(SHA1SUM) -c tetris.sha1
 
 clean:
-	rm -f  $(tetris_obj) $(tetris) *.d pal.dbg pal.lbl gfx/*.chr
+	rm -f  $(tetris_obj) $(tetris) *.d *.lst *.dbg *.lbl gfx/*.chr
 	$(MAKE) clean -C tools/cTools/
 
 tools:
@@ -45,7 +36,6 @@ goofy: $(tetris)
 
 tourney: CAFLAGS += -D TOURNAMENT
 tourney: $(tetris)
-
 
 goofytourn: CAFLAGS += -D TOURNAMENT -D GOOFY
 goofytourn: $(tetris)
@@ -59,11 +49,11 @@ endif
 
 %.o: dep = $(shell tools/cTools/scan_includes $(@D)/$*.asm)
 $(tetris_obj): %.o: %.asm $$(dep)
-		$(CA65) $(CAFLAGS) $*.asm -o $@
+		$(CA65) $(CAFLAGS) -l $(basename $@).lst $*.asm -o $@
 
 %: %.cfg
 		$(LD65) $(LDFLAGS) -Ln $(basename $@).lbl --dbgfile $(basename $@).dbg -o $@ -C $< $(tetris_obj)
-
+		python debugview.py $(basename $@).nes
 
 %.bin: %.py
 		python3 $?
