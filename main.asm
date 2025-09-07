@@ -3148,7 +3148,8 @@ gameModeState_checkForResetKeyCombo:
         inc     gameModeState
         rts
 
-@reset: jsr     updateAudio2
+; avoid points being added next game
+@reset: jsr     clearLineCounterThenUpdateAudio2
         lda     #$00
         sta     gameMode
         sta     playState
@@ -3924,20 +3925,24 @@ typebSuccessGraphic:
         .byte   $39,$3A,$3B,$1C,$1E,$0C,$0C,$0E
         .byte   $1C,$1C,$28,$3C,$3D,$3E,$3E,$3E
         .byte   $3E,$3E,$3E,$3E,$3E,$3F,$80
+; two original sleep routines combined into one and made to be skippable
+; nops added to keep original displacement
 sleep_for_14_vblanks:
         lda     #$14
-        sta     sleepCounter
-@loop:  jsr     updateAudioWaitForNmiAndResetOamStaging
-        lda     sleepCounter
-        bne     @loop
-        rts
-
 sleep_for_a_vblanks:
         sta     sleepCounter
 @loop:  jsr     updateAudioWaitForNmiAndResetOamStaging
+        lda     newlyPressedButtons
+        and     #BUTTON_START
+        bne     @ret
         lda     sleepCounter
         bne     @loop
+@ret:
         rts
+        nop
+        nop
+        nop
+        nop
 
 ending_initTypeBVars:
         lda     #$00
@@ -5480,6 +5485,11 @@ resetSetSeedandChooseNextTetrimino:
         lda set_seed_input+2
         sta set_seed+2
         jmp chooseNextTetrimino
+
+clearLineCounterThenUpdateAudio2:
+        lda #$00
+        sta completedLines
+        jmp updateAudio2
 
 ; End of "PRG_chunk1" segment
 .code
