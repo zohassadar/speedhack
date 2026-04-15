@@ -3840,7 +3840,12 @@ gameModeState_startButtonHandling:
         cmp     #$03
         bne     @ret
         lda     newlyPressedButtons
-        and     #$10
+        and     #BUTTON_START
+        php
+        lda     newlyPressedButtons
+        and     #<~BUTTON_START
+        sta     newlyPressedButtons
+        plp
         bne     @startPressed
         jmp     @ret
 
